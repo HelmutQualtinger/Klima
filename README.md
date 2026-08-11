@@ -7,6 +7,8 @@ Live-Charts: https://helmutqualtinger.github.io/Klima/
 ## Inhalt
 
 - `wien_temperatur_jahressumme.html`, `wien_niederschlag_jahressumme.html` — Wiener Klimadaten
-- `rebstein_temperaturen_chart.html`, `rom_temperaturen_chart.html` — Rebstein und Rom
+- `rebstein_temperaturen_chart.html` — monatliche Temperaturen Rebstein
+- `rebstein_temperatur_jahressumme.html`, `rebstein_niederschlag_jahressumme.html` — Rebstein Jän-Jul je Jahr
+- `rom_temperaturen_chart.html` — Rom
 - `*.csv` — Rohdaten
-- `fetch_*.py`, `create_*.py`, `wien-regen*.py` — Skripte zum Abrufen und Aufbereiten der Daten
+- `fetch_*.py`, `create_*.py`, `wien-regen*.py`, `rebstein-regen-jahressumme.py` — Skripte zum Abrufen und Aufbereiten der Daten

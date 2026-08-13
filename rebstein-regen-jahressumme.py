@@ -140,11 +140,25 @@ print(f"✓ Steigung: {temp_slope:+.4f} °C/Jahr | R²: {temp_r2:.4f}")
 with open("chart.min.js", encoding="utf-8") as f:
     CHARTJS_SRC = f.read()
 
+BASE_URL = "https://helmutqualtinger.github.io/Klima"
+
 CHARTJS_TEMPLATE = """<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
+<meta name="description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{base_url}/previews/{page}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{base_url}/{page}.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{base_url}/previews/{page}.png">
 <script>{chartjs_src}</script>
 <style>
   body {{ font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; background: #fff; }}
@@ -194,9 +208,13 @@ new Chart(document.getElementById("chart"), {{
 """
 
 
-def write_chartjs_html(path, title, years, bar_data, bar_label, bar_color, line_data, line_label, y_label):
+def write_chartjs_html(path, title, description, years, bar_data, bar_label, bar_color, line_data, line_label, y_label):
+    page = path.removesuffix(".html")
     html_out = CHARTJS_TEMPLATE.format(
         title=title,
+        description=description,
+        base_url=BASE_URL,
+        page=page,
         chartjs_src=CHARTJS_SRC,
         years=json.dumps(years),
         bar_label=json.dumps(bar_label),
@@ -213,6 +231,7 @@ def write_chartjs_html(path, title, years, bar_data, bar_label, bar_color, line_
 write_chartjs_html(
     "rebstein_niederschlag_jahressumme.html",
     f"Rebstein: Summe Niederschlag Jän-Jul je Jahr ({yearly_precip['year'].min()}-{yearly_precip['year'].max()})",
+    "Jährliche Niederschlagssumme Jänner–Juli in Rebstein, mit linearem Trend.",
     yearly_precip["year"].tolist(),
     yearly_precip["precip"].tolist(), "Niederschlag Jän-Jul (mm)", "#378ADD",
     precip_fit.tolist(), f"Linearer Fit ({precip_slope:+.2f} mm/Jahr)", "Niederschlag (mm)"
@@ -220,6 +239,7 @@ write_chartjs_html(
 write_chartjs_html(
     "rebstein_temperatur_jahressumme.html",
     f"Rebstein: Ø Temperatur Jän-Jul je Jahr ({yearly_temp['year'].min()}-{yearly_temp['year'].max()})",
+    "Jährliche Durchschnittstemperatur Jänner–Juli in Rebstein, mit linearem Trend.",
     yearly_temp["year"].tolist(),
     yearly_temp["temp"].tolist(), "Ø Temperatur Jän-Jul (°C)", "#f39c12",
     temp_fit.tolist(), f"Linearer Fit ({temp_slope:+.3f} °C/Jahr)", "Temperatur (°C)"
